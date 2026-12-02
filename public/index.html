@@ -1921,7 +1921,7 @@
       <div class="container">
         <div class="cta install-panel">
           <h2 id="install" tabindex="-1">Install GhostChat</h2>
-          <p class="install-intro">Store builds and GitHub releases can have different version numbers.</p>
+          <p class="install-intro">Install from your browser store or download a ZIP for manual installation.</p>
           <div class="install-channels">
             <div class="install-channel">
               <h3>Browser stores</h3>
@@ -1929,22 +1929,22 @@
               <div class="store-options">
                 <a class="store-link" href="https://chromewebstore.google.com/detail/ghostchat/ajlbohelejeleednjlbbedkicdacnjfl">
                   <span class="chrome-icon" aria-hidden="true"></span>
-                  <span><strong>Chrome Web Store</strong><small>Version 0.6.4</small></span>
+                  <span><strong>Chrome Web Store</strong><small>Version 0.8.0</small></span>
                 </a>
                 <a class="store-link" href="https://addons.mozilla.org/en-US/firefox/addon/ghostchat/">
                   <span class="firefox-icon" aria-hidden="true"></span>
-                  <span><strong>Firefox Add-ons</strong><small>Version 0.8.0</small></span>
+                  <span><strong>Firefox Add-ons</strong><small>Version 0.12.0</small></span>
                 </a>
               </div>
               <small class="install-checked">Store versions checked <time datetime="2026-12-02">Dec 2, 2026</time>.</small>
             </div>
             <div class="install-channel">
-              <h3 id="downloads" tabindex="-1">GitHub release ZIPs</h3>
-              <p>Published version <a class="install-resource" data-release-version href="https://github.com/SapienXai/GhostChat/releases/tag/v0.8.0">0.8.0</a>. Install and update manually.</p>
+              <h3 id="downloads" tabindex="-1">Manual downloads</h3>
+              <p>Version <strong>0.12.0</strong>. Install and update manually.</p>
               <ul class="zip-list">
-                <li><a class="zip-link" data-release-link="chrome" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-chrome.zip"><span class="chrome-icon" aria-hidden="true"></span> Chrome <small>Download ZIP</small></a></li>
-                <li><a class="zip-link" data-release-link="firefox" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-firefox.zip"><span class="firefox-icon" aria-hidden="true"></span> Firefox <small>Download ZIP</small></a></li>
-                <li><a class="zip-link" data-release-link="edge" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-edge.zip"><span class="edge-icon" aria-hidden="true"></span> Microsoft Edge <small>Download ZIP</small></a></li>
+                <li><a class="zip-link" href="/extensions/ghost-chat-0.12.0-chrome.zip" download><span class="chrome-icon" aria-hidden="true"></span> Chrome <small>Download ZIP</small></a></li>
+                <li><a class="zip-link" href="/extensions/ghost-chat-0.12.0-firefox.zip" download><span class="firefox-icon" aria-hidden="true"></span> Firefox <small>Download ZIP</small></a></li>
+                <li><a class="zip-link" href="/extensions/ghost-chat-0.12.0-edge.zip" download><span class="edge-icon" aria-hidden="true"></span> Microsoft Edge <small>Download ZIP</small></a></li>
               </ul>
               <details class="install-help">
                 <summary>How to install a ZIP</summary>
@@ -1954,11 +1954,11 @@
             </div>
           </div>
           <div class="install-source">
-            <h3>Development builds · 0.12.0</h3>
-            <p>The source ZIP requires a build. GitHub Actions has prebuilt test packages for signed-in GitHub users.</p>
+            <h3>Source code</h3>
+            <p>Download the source for the 0.12.0 packages if you want to build GhostChat yourself.</p>
             <div class="install-source-links">
-              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/archive/7f7accd2534f3c128244d198140d949f110d771c.zip">Download source ZIP</a>
-              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/actions/runs/46847167367#artifacts">View CI test packages</a>
+              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/archive/7f7accd2534f3c128244d198140d949f110d771c.zip">Chrome &amp; Edge source ZIP</a>
+              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/archive/a0ed7d51104ced7dcca33644bf1ea512946d6caf.zip">Firefox source ZIP</a>
             </div>
           </div>
         </div>
@@ -2001,38 +2001,6 @@
   </footer>
 
   <script>
-    async function refreshReleaseDownloads() {
-      const repo = 'https://github.com/SapienXai/GhostChat/releases';
-      const metadata = 'https://raw.githubusercontent.com/SapienXai/GhostChat/refs/heads/master/public/update.json';
-      const links = [...document.querySelectorAll('[data-release-link]')];
-      const versionLink = document.querySelector('[data-release-version]');
-
-      for (const url of [metadata, '/update.json']) {
-        try {
-          const response = await fetch(url, { cache: 'no-cache' });
-          if (!response.ok) continue;
-          const release = await response.json();
-          if (!/^\d+\.\d+\.\d+$/.test(release?.version)) continue;
-
-          const { version, downloads } = release;
-          const matchesRelease = links.every(({ dataset }) => {
-            const browser = dataset.releaseLink;
-            return downloads?.[browser] === repo + '/download/v' + version + '/ghost-chat-' + version + '-' + browser + '.zip';
-          });
-          if (!matchesRelease) continue;
-
-          for (const link of links) link.href = downloads[link.dataset.releaseLink];
-          versionLink.href = repo + '/tag/v' + version;
-          versionLink.textContent = version;
-          return;
-        } catch {
-          // Keep the verified links included in the page if release metadata is unavailable.
-        }
-      }
-    }
-
-    void refreshReleaseDownloads();
-
     (function () {
       var reveals = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
