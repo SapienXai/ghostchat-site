@@ -138,54 +138,76 @@
       gap: .85rem;
     }
 
-    .download-row {
-      align-items: stretch;
+    .store-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
     }
 
-    .download-btn {
-      border-radius: .85rem;
-      padding: .62rem .92rem;
-      min-width: 220px;
-      gap: .7rem;
-      border: 1px solid #c4d1e2;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%);
-      box-shadow: 0 3px 10px rgba(17, 40, 66, .1);
-      color: #172f4a;
+    .hero .store-options {
+      max-width: 29rem;
+      margin-top: 1.55rem;
     }
 
-    .download-btn:hover {
-      transform: translateY(-2px);
-      border-color: #9fb7cf;
-      box-shadow: 0 8px 18px rgba(15, 40, 66, .18);
-    }
-
-    .download-more {
-      display: inline-flex;
-    }
-
-    .hero .download-row .download-btn.alt-browser {
-      display: none;
-    }
-
-    .download-copy {
+    .store-link {
       display: flex;
-      flex-direction: column;
-      line-height: 1.05;
+      min-width: 0;
+      min-height: 3.85rem;
+      align-items: center;
+      gap: .65rem;
+      padding: .7rem .85rem;
+      border: 1px solid #a4c1d7;
+      border-radius: var(--radius-sm);
+      background: #f8fcff;
+      color: #17324d;
     }
 
-    .download-label {
-      font-size: .68rem;
-      font-weight: 700;
-      color: #4a617d;
+    .store-link:hover {
+      background: #e8f5ff;
+      border-color: #337da6;
     }
 
-    .download-name {
+    .store-link strong,
+    .store-link small { display: block; }
+
+    .store-link strong { line-height: 1.2; }
+
+    .store-link small {
       margin-top: .2rem;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #1b2d45;
-      letter-spacing: -.01em;
+      color: #3d5972;
+      font-size: .75rem;
+      line-height: 1.35;
     }
+
+    .store-link .chrome-icon,
+    .store-link .firefox-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-basis: 1.5rem;
+    }
+
+    .download-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: .25rem;
+      color: #123e60;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .store-link:focus-visible,
+    .download-jump:focus-visible,
+    .install-panel a:focus-visible,
+    .install-panel summary:focus-visible {
+      outline: 2px solid #0b547e;
+      outline-offset: 3px;
+    }
+
+    .install-panel a:focus-visible,
+    .install-panel summary:focus-visible { outline-color: #a6eaff; }
 
     .btn {
       border: 1px solid transparent;
@@ -253,15 +275,6 @@
       border-radius: 50%;
       background: #eaffff;
       opacity: .35;
-    }
-
-    .download-btn .chrome-icon,
-    .download-btn .firefox-icon,
-    .download-btn .edge-icon {
-      width: 1.6rem;
-      height: 1.6rem;
-      flex: 0 0 1.6rem;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, .4) inset, 0 1px 4px rgba(0, 0, 0, .2);
     }
 
     .btn:focus-visible {
@@ -1347,158 +1360,116 @@
       border-bottom-color: #d9ebff;
     }
 
-    .install-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
+    #install,
+    #downloads { scroll-margin-top: 7rem; }
+
+    .install-panel { padding: clamp(1.15rem, 4vw, 2.2rem); }
+
+    .install-intro { max-width: 65ch; }
+
+    .install-channels {
       display: grid;
-      place-items: center;
-      padding: 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .24s ease;
-      overflow-x: hidden;
+      gap: 1.6rem;
+      margin-top: 1.6rem;
     }
 
-    .install-modal.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .install-channel h3 { margin: 0 0 .45rem; }
 
-    .install-modal__backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(4, 9, 16, .6);
-      backdrop-filter: blur(6px);
-    }
-
-    .install-modal__card {
-      position: relative;
-      width: min(100%, 600px);
-      max-width: calc(100vw - 1rem);
-      max-height: calc(100dvh - 1rem);
-      border-radius: 1.3rem;
-      border: 1px solid #d5e6f8;
-      background:
-        radial-gradient(circle at 88% -10%, rgba(11, 127, 215, .14), transparent 45%),
-        linear-gradient(170deg, #fcfeff, #eef5fd);
-      box-shadow: 0 24px 56px rgba(5, 22, 40, .34);
-      padding: 1.05rem 1.05rem 1rem;
-      overflow: auto;
-      overscroll-behavior: contain;
-    }
-
-    .install-modal__top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .8rem;
-      margin-bottom: .68rem;
-    }
-
-    .install-modal__title {
-      font-size: 1.14rem;
-      font-weight: 800;
-      color: #17324d;
-      margin: 0;
-    }
-
-    .install-modal__close {
-      border: 0;
-      background: #e7eef6;
-      color: #16324b;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .install-modal__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      border: 1px solid #b9d6f4;
-      background: #edf5ff;
-      border-radius: 999px;
-      padding: .35rem .6rem;
-      font-size: .75rem;
-      color: #2b4c6d;
-      font-weight: 700;
-      margin-bottom: .58rem;
-    }
-
-    .install-modal__badge::before {
-      content: "";
-      width: .45rem;
-      height: .45rem;
-      border-radius: 50%;
-      background: linear-gradient(120deg, #10b981, #0ea5e9);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, .16);
-    }
-
-    .install-modal__note {
-      color: #3a5676;
+    .install-channel > p {
       font-size: .9rem;
-      margin-bottom: .7rem;
+      margin-bottom: .9rem;
     }
 
-    .install-modal__steps {
+    .install-channel .store-options {
+      grid-template-columns: 1fr;
+      gap: .55rem;
+    }
+
+    .install-checked {
+      display: block;
+      margin-top: .65rem;
+      color: #d5e8f4;
+      font-size: .78rem;
+    }
+
+    .zip-list {
+      list-style: none;
       margin: 0;
       padding: 0;
-      list-style: none;
-      display: grid;
-      gap: .55rem;
-      grid-template-columns: 1fr;
+      border-top: 1px solid rgba(219, 243, 255, .28);
     }
 
-    .install-modal__steps li {
+    .zip-list li { border-bottom: 1px solid rgba(219, 243, 255, .28); }
+
+    .zip-link {
       display: flex;
+      min-height: 2.75rem;
       align-items: center;
-      gap: .56rem;
-      font-size: .86rem;
-      color: #274565;
-      background: linear-gradient(160deg, #e8f1fb, #dceafb);
-      border: 1px solid #bdd4ec;
-      border-radius: .88rem;
-      padding: .58rem .64rem;
+      gap: .55rem;
+      padding: .46rem .2rem;
+      font-weight: 650;
     }
 
-    .install-modal__steps li span {
-      min-width: 0;
-      overflow-wrap: anywhere;
+    .zip-link:hover,
+    .install-resource:hover { color: #baf4ff; }
+
+    .zip-link small {
+      margin-left: auto;
+      color: #d5e8f4;
+      font-size: .78rem;
     }
 
-    .install-modal__steps b {
-      width: 1.35rem;
-      height: 1.35rem;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #dceafe;
-      color: #274565;
-      font-size: .75rem;
-      margin-bottom: 0;
+    .install-help {
+      margin-top: .65rem;
+      font-size: .88rem;
     }
 
-    .install-modal__actions {
-      margin-top: .82rem;
+    .install-help summary {
+      width: fit-content;
+      min-height: 2.75rem;
+      align-content: center;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .install-help p { margin-top: .45rem; }
+
+    .install-resource {
+      color: #effbff;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+
+    .install-source {
+      border-top: 1px solid rgba(219, 243, 255, .32);
+      margin-top: 1.4rem;
+      padding-top: 1.25rem;
+    }
+
+    .install-source h3 { margin-bottom: .35rem; }
+
+    .install-source p { font-size: .9rem; }
+
+    .install-source-links {
       display: flex;
       flex-wrap: wrap;
-      gap: .56rem;
-      justify-content: space-between;
+      gap: .25rem 1.25rem;
+      margin: .35rem 0 0;
     }
 
-    .install-modal__actions .btn {
-      padding: .66rem .98rem;
-      font-size: .85rem;
+    .install-source-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
 
-    .install-modal__hint {
-      width: 100%;
-      margin-top: .15rem;
-      color: #68809c;
-      font-size: .76rem;
+    @media (min-width: 720px) {
+      .install-channels { grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); }
+    }
+
+    @media (max-width: 360px) {
+      .hero .store-options { grid-template-columns: 1fr; }
     }
 
     .reveal {
@@ -1532,23 +1503,6 @@
       .float-bubble { min-width: 136px; font-size: .7rem; }
       .gc-card { height: 570px; }
       .hero-panel { margin-top: 0; }
-      .install-modal__steps { grid-template-columns: 1fr; }
-      .install-modal__actions { justify-content: flex-start; }
-      .install-modal {
-        padding: .55rem;
-      }
-      .install-modal__card {
-        max-width: calc(100vw - .55rem);
-        max-height: calc(100dvh - .55rem);
-        padding: .82rem .78rem .8rem;
-      }
-      .install-modal__title {
-        font-size: 1rem;
-      }
-      .install-modal__actions .btn {
-        width: 100%;
-        justify-content: center;
-      }
     }
 
     @media (max-width: 719px) {
@@ -1575,12 +1529,6 @@
         width: auto !important;
         padding: .5rem .68rem !important;
         font-size: .8rem !important;
-      }
-
-      .nav-install-btn .chrome-icon {
-        width: .9rem;
-        height: .9rem;
-        flex: 0 0 .9rem;
       }
 
       .nav-install-label--full {
@@ -1623,8 +1571,7 @@
         <a href="#safety">Safety</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a class="btn ghost js-install-trigger nav-install-btn" href="#">
-        <span class="chrome-icon" aria-hidden="true"></span>
+      <a class="btn ghost nav-install-btn" href="#install">
         <span class="nav-install-label nav-install-label--full">Install Extension</span>
         <span class="nav-install-label nav-install-label--short">Install</span>
       </a>
@@ -1683,30 +1630,17 @@
             GhostChat lets you talk directly with other visitors on a project’s own website while showing audits,
             contracts, and risk data in one place — uncensored, independent, and in real time.
           </p>
-          <div class="btn-row download-row" role="group" aria-label="Download options">
-            <a class="btn download-btn" data-release-link data-browser="chrome" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-chrome.zip">
+          <div class="store-options" role="group" aria-label="Install from a browser store">
+            <a class="store-link" href="https://chromewebstore.google.com/detail/ghostchat/ajlbohelejeleednjlbbedkicdacnjfl">
               <span class="chrome-icon" aria-hidden="true"></span>
-              <span class="download-copy">
-                <span class="download-label">Download for</span>
-                <span class="download-name">Google Chrome</span>
-              </span>
+              <span><strong>Chrome</strong><small>Web Store</small></span>
             </a>
-            <a class="btn download-btn alt-browser" data-release-link data-browser="firefox" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-firefox.zip">
+            <a class="store-link" href="https://addons.mozilla.org/en-US/firefox/addon/ghostchat/">
               <span class="firefox-icon" aria-hidden="true"></span>
-              <span class="download-copy">
-                <span class="download-label">Download for</span>
-                <span class="download-name">Mozilla Firefox</span>
-              </span>
+              <span><strong>Firefox</strong><small>Add-ons</small></span>
             </a>
-            <a class="btn download-btn alt-browser" data-release-link data-browser="edge" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-edge.zip">
-              <span class="edge-icon" aria-hidden="true"></span>
-              <span class="download-copy">
-                <span class="download-label">Download for</span>
-                <span class="download-name">Microsoft Edge</span>
-              </span>
-            </a>
-            <a class="btn ghost download-more js-install-trigger" href="#">More browsers</a>
           </div>
+          <a class="download-jump" href="#downloads">Edge, ZIPs &amp; source code</a>
           <div class="trust-row" aria-label="Trust highlights">
             <span class="chip">Uncensorable peer chat</span>
             <span class="chip">Live project intelligence</span>
@@ -1983,51 +1917,54 @@
       </div>
     </section>
 
-    <section class="section" id="final-cta" aria-label="Final call to action">
+    <section class="section" id="final-cta" aria-labelledby="install">
       <div class="container">
-        <div class="cta reveal">
-          <span class="eyebrow" style="color:#8ce9f1;">Ready to browse with context?</span>
-          <h2>Install GhostChat and turn every Web3 page into a live, safer room.</h2>
-          <p>Move faster with community awareness and built-in trust cues, without leaving the site.</p>
-          <div class="btn-row download-row" role="group" aria-label="Final download options">
-            <a class="btn download-btn" data-release-link data-browser="chrome" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-chrome.zip">
-              <span class="chrome-icon" aria-hidden="true"></span>
-              <span class="download-copy">
-                <span class="download-label">Download for</span>
-                <span class="download-name">Google Chrome</span>
-              </span>
-            </a>
-            <a class="btn ghost download-more js-install-trigger" href="#">More browsers</a>
+        <div class="cta install-panel">
+          <h2 id="install" tabindex="-1">Install GhostChat</h2>
+          <p class="install-intro">Store builds and GitHub releases can have different version numbers.</p>
+          <div class="install-channels">
+            <div class="install-channel">
+              <h3>Browser stores</h3>
+              <p>Install in your browser and get automatic updates.</p>
+              <div class="store-options">
+                <a class="store-link" href="https://chromewebstore.google.com/detail/ghostchat/ajlbohelejeleednjlbbedkicdacnjfl">
+                  <span class="chrome-icon" aria-hidden="true"></span>
+                  <span><strong>Chrome Web Store</strong><small>Version 0.6.4</small></span>
+                </a>
+                <a class="store-link" href="https://addons.mozilla.org/en-US/firefox/addon/ghostchat/">
+                  <span class="firefox-icon" aria-hidden="true"></span>
+                  <span><strong>Firefox Add-ons</strong><small>Version 0.8.0</small></span>
+                </a>
+              </div>
+              <small class="install-checked">Store versions checked <time datetime="2026-12-02">Dec 2, 2026</time>.</small>
+            </div>
+            <div class="install-channel">
+              <h3 id="downloads" tabindex="-1">GitHub release ZIPs</h3>
+              <p>Published version <a class="install-resource" data-release-version href="https://github.com/SapienXai/GhostChat/releases/tag/v0.8.0">0.8.0</a>. Install and update manually.</p>
+              <ul class="zip-list">
+                <li><a class="zip-link" data-release-link="chrome" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-chrome.zip"><span class="chrome-icon" aria-hidden="true"></span> Chrome <small>Download ZIP</small></a></li>
+                <li><a class="zip-link" data-release-link="firefox" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-firefox.zip"><span class="firefox-icon" aria-hidden="true"></span> Firefox <small>Download ZIP</small></a></li>
+                <li><a class="zip-link" data-release-link="edge" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-edge.zip"><span class="edge-icon" aria-hidden="true"></span> Microsoft Edge <small>Download ZIP</small></a></li>
+              </ul>
+              <details class="install-help">
+                <summary>How to install a ZIP</summary>
+                <p><strong>Chrome or Edge.</strong> Extract the ZIP. Open <code>chrome://extensions</code> or <code>edge://extensions</code>, enable Developer mode, then choose Load unpacked and select the extracted folder.</p>
+                <p><strong>Firefox.</strong> Open <code>about:debugging</code>, select This Firefox, then Load Temporary Add-on and choose the ZIP. This installation lasts until Firefox restarts.</p>
+              </details>
+            </div>
+          </div>
+          <div class="install-source">
+            <h3>Development builds · 0.12.0</h3>
+            <p>The source ZIP requires a build. GitHub Actions has prebuilt test packages for signed-in GitHub users.</p>
+            <div class="install-source-links">
+              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/archive/7f7accd2534f3c128244d198140d949f110d771c.zip">Download source ZIP</a>
+              <a class="install-resource" href="https://github.com/SapienXai/GhostChat/actions/runs/46847167367#artifacts">View CI test packages</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  <div class="install-modal" id="installModal" aria-hidden="true" role="dialog" aria-labelledby="installModalTitle">
-    <div class="install-modal__backdrop" data-install-close></div>
-    <div class="install-modal__card">
-      <div class="install-modal__top">
-        <h3 class="install-modal__title" id="installModalTitle">Install GhostChat (Early Access)</h3>
-        <button type="button" class="install-modal__close" aria-label="Close popup" data-install-close>×</button>
-      </div>
-      <div class="install-modal__badge">Chrome Web Store is launching soon</div>
-      <p class="install-modal__note">
-        Quick manual install for now. Switch to one-click install as soon as the store listing goes live.
-      </p>
-      <ul class="install-modal__steps">
-        <li><b>1</b><span>Download ZIP and extract the folder.</span></li>
-        <li><b>2</b><span>Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</span></li>
-        <li><b>3</b><span>Click <strong>Load unpacked</strong> and select the GhostChat folder.</span></li>
-      </ul>
-      <div class="install-modal__actions">
-        <a class="btn primary" data-release-link data-browser="chrome" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-chrome.zip"><span class="chrome-icon" aria-hidden="true"></span>Google Chrome ZIP</a>
-        <a class="btn ghost" data-release-link data-browser="firefox" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-firefox.zip"><span class="firefox-icon" aria-hidden="true"></span>Mozilla Firefox ZIP</a>
-        <a class="btn ghost" data-release-link data-browser="edge" href="https://github.com/SapienXai/GhostChat/releases/download/v0.8.0/ghost-chat-0.8.0-edge.zip"><span class="edge-icon" aria-hidden="true"></span>Microsoft Edge ZIP</a>
-        <p class="install-modal__hint">Need help? Unzip first, then use “Load unpacked”.</p>
-      </div>
-    </div>
-  </div>
 
   <footer>
     <div class="container footer-grid">
@@ -2064,6 +2001,38 @@
   </footer>
 
   <script>
+    async function refreshReleaseDownloads() {
+      const repo = 'https://github.com/SapienXai/GhostChat/releases';
+      const metadata = 'https://raw.githubusercontent.com/SapienXai/GhostChat/refs/heads/master/public/update.json';
+      const links = [...document.querySelectorAll('[data-release-link]')];
+      const versionLink = document.querySelector('[data-release-version]');
+
+      for (const url of [metadata, '/update.json']) {
+        try {
+          const response = await fetch(url, { cache: 'no-cache' });
+          if (!response.ok) continue;
+          const release = await response.json();
+          if (!/^\d+\.\d+\.\d+$/.test(release?.version)) continue;
+
+          const { version, downloads } = release;
+          const matchesRelease = links.every(({ dataset }) => {
+            const browser = dataset.releaseLink;
+            return downloads?.[browser] === repo + '/download/v' + version + '/ghost-chat-' + version + '-' + browser + '.zip';
+          });
+          if (!matchesRelease) continue;
+
+          for (const link of links) link.href = downloads[link.dataset.releaseLink];
+          versionLink.href = repo + '/tag/v' + version;
+          versionLink.textContent = version;
+          return;
+        } catch {
+          // Keep the verified links included in the page if release metadata is unavailable.
+        }
+      }
+    }
+
+    void refreshReleaseDownloads();
+
     (function () {
       var reveals = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
@@ -2087,104 +2056,6 @@
       var chatBox = document.getElementById('gcConversation');
       var typing = document.getElementById('gcTyping');
       var typingUser = document.getElementById('gcTypingUser');
-      var installModal = document.getElementById('installModal');
-      var installTriggers = document.querySelectorAll('.js-install-trigger');
-      var installClosers = document.querySelectorAll('[data-install-close]');
-      var releaseLinks = document.querySelectorAll('[data-release-link]');
-
-      var updateNoCache = Date.now();
-      var UPDATE_JSON_URLS = [
-        'https://raw.githubusercontent.com/SapienXai/GhostChat/refs/heads/master/public/update.json?ts=' + updateNoCache,
-        '/update.json?ts=' + updateNoCache
-      ];
-
-      var normalizeUpdateConfig = function (payload) {
-        if (!payload || typeof payload !== 'object') return null;
-
-        var downloads = {};
-        var fallbackUrl = typeof payload.downloadUrl === 'string' ? payload.downloadUrl.trim() : '';
-
-        var browserMap = null;
-        if (payload.downloads && typeof payload.downloads === 'object') {
-          browserMap = payload.downloads;
-        }
-
-        if (browserMap) {
-          ['chrome', 'firefox', 'edge'].forEach(function (browser) {
-            var candidate = browserMap[browser];
-            if (typeof candidate === 'string' && candidate.trim()) {
-              downloads[browser] = candidate.trim();
-            }
-          });
-        }
-
-        if (fallbackUrl && !downloads.chrome) downloads.chrome = fallbackUrl;
-
-        if (!downloads.chrome && !downloads.firefox && !downloads.edge) return null;
-        return { downloads: downloads };
-      };
-
-      var applyUpdateConfig = function (config) {
-        if (!config || !config.downloads) return;
-        releaseLinks.forEach(function (link) {
-          var browser = (link.getAttribute('data-browser') || 'chrome').toLowerCase();
-          var href = config.downloads[browser];
-          if (href) link.setAttribute('href', href);
-        });
-      };
-
-      var hydrateReleaseLinks = function () {
-        if (!('fetch' in window) || !releaseLinks.length) return;
-
-        var tryIndex = function (idx) {
-          if (idx >= UPDATE_JSON_URLS.length) return;
-          fetch(UPDATE_JSON_URLS[idx], { cache: 'no-store' })
-            .then(function (res) {
-              if (!res.ok) throw new Error('bad response');
-              return res.json();
-            })
-            .then(function (payload) {
-              var config = normalizeUpdateConfig(payload);
-              if (!config) throw new Error('invalid payload');
-              applyUpdateConfig(config);
-            })
-            .catch(function () {
-              tryIndex(idx + 1);
-            });
-        };
-
-        tryIndex(0);
-      };
-
-      hydrateReleaseLinks();
-
-      var openInstallModal = function () {
-        if (!installModal) return;
-        installModal.classList.add('is-open');
-        installModal.setAttribute('aria-hidden', 'false');
-      };
-
-      var closeInstallModal = function () {
-        if (!installModal) return;
-        installModal.classList.remove('is-open');
-        installModal.setAttribute('aria-hidden', 'true');
-      };
-
-      installTriggers.forEach(function (trigger) {
-        trigger.addEventListener('click', function (event) {
-          event.preventDefault();
-          openInstallModal();
-        });
-      });
-
-      installClosers.forEach(function (closer) {
-        closer.addEventListener('click', closeInstallModal);
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') closeInstallModal();
-      });
-
       if (chatBox && typing) {
         var messages = [
           { user: "Oğuz", icon: "🚀", text: "How does GhostChat help in the Web3 world?", ring: "#2f4e8a", bg: "radial-gradient(circle at 30% 30%, #fbdabf, #dfb189 52%, #8a6146 100%)" },
