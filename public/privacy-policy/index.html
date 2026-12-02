@@ -35,7 +35,7 @@
 <body>
   <main>
     <h1>GhostChat Privacy Policy</h1>
-    <p class="updated">Last updated: February 24, 2026</p>
+    <p class="updated">Last updated: December 2, 2026</p>
 
     <p>GhostChat (“we”, “our”, “us”) respects your privacy. This Privacy Policy explains what data GhostChat collects, how it is used, and your choices.</p>
 
@@ -49,7 +49,8 @@
       <li>Profile data you provide: such as display name and avatar.</li>
       <li>Extension settings and app state: preferences (theme, notifications, danmaku), room/session state, and local app data.</li>
       <li>Message data: chat messages and reactions exchanged through the extension.</li>
-      <li>Technical/browser context data: current site context required for extension features (for example, site-level chat and risk signals).</li>
+      <li>Technical/browser context data: the current website domain for Website chat and on-device page signals.</li>
+      <li>Optional location: choose Near me for a one-time browser location lookup. GhostChat processes coordinates locally to find approximate chat areas. You can browse places manually. GhostChat does not continuously track your location.</li>
     </ul>
 
     <h2>3. How Data Is Used</h2>
@@ -63,23 +64,25 @@
 
     <h2>4. Storage and Processing</h2>
     <p>GhostChat primarily uses local browser storage and extension storage.</p>
-    <p>Chat functionality uses peer communication mechanisms; data flow depends on active peers and browser runtime behavior.</p>
+    <p>Website and Global chat use peer-to-peer connections. Peers and the signaling service can see network addresses and room participation. If you opt into relay fallback, messages sent through that path are encrypted for their recipients. Relay operators can see network addresses, timing, and room or recipient identifiers. Website room identifiers are derived from the domain and may let operators infer it.</p>
     <p>We do not sell personal data.</p>
 
-    <h2>5. Chrome Extension Permissions</h2>
+    <h2>5. Browser Extension Permissions</h2>
     <p>GhostChat may request these permissions:</p>
     <ul>
       <li>storage: save settings, profile, and local extension state.</li>
       <li>notifications: show message/feature alerts.</li>
       <li>tabs: support site-context features and extension behavior tied to active pages.</li>
+      <li>location (optional): find approximate Nearby chat areas when you select Near me. Your browser or operating system may use its location provider for this lookup.</li>
     </ul>
 
     <h2>6. Data Sharing</h2>
     <p>We do not sell or rent user data.</p>
-    <p>We only share data when required to provide the service (for example, browser/runtime infrastructure) or if legally required.</p>
+    <p>When you opt into Nearby, public relay operators receive approximate area codes and can see your network address and activity. Your public posts, chosen nickname, and room-specific public key can be seen and retained by relay operators and other participants. GhostChat does not send GPS coordinates, visited sites, or Website and Global chat history to Nearby relays.</p>
+    <p>We only share data as needed to provide the service or if legally required.</p>
 
     <h2>7. Data Retention</h2>
-    <p>Data is retained only as needed for functionality. You can remove local extension data by clearing extension storage or uninstalling GhostChat.</p>
+    <p>Data is retained only as needed for functionality. You can remove local extension data by clearing extension storage or uninstalling GhostChat. This does not delete copies held by participants or relay operators.</p>
 
     <h2>8. Security</h2>
     <p>We use reasonable technical and organizational measures to protect data. No method of storage or transmission is 100% secure.</p>
@@ -91,6 +94,8 @@
     <p>You can:</p>
     <ul>
       <li>disable notifications in extension settings,</li>
+      <li>leave Nearby, choose a place manually, or revoke location access in browser settings,</li>
+      <li>disable relay fallback in GhostChat settings,</li>
       <li>edit/remove profile details,</li>
       <li>clear extension/browser stored data,</li>
       <li>uninstall the extension at any time.</li>
@@ -101,7 +106,6 @@
 
     <h2>12. Contact</h2>
     <p>For privacy questions or requests, contact us at: <a href="mailto:privacy@sapienx.app">privacy@sapienx.app</a></p>
-    <p>(If this email is different for your team, replace it before publishing.)</p>
   </main>
 </body>
 </html>
