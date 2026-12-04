@@ -9,4 +9,4 @@ ZIPs, version label, and pinned source links together when offering a new manual
 build. The store installation links and automatic update metadata are managed
 independently.
 
-The 0.12.1 Chrome, Edge and Firefox ZIPs come from [master CI](https://github.com/SapienXai/GhostChat/actions/runs/47061214018).
+The 0.12.2 Chrome, Edge and Firefox ZIPs come from [GhostChat v0.12.2](https://github.com/SapienXai/GhostChat/releases/tag/v0.12.2).

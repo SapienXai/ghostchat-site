@@ -1,5 +1,10 @@
 {
-  "version": "0.5.9",
-  "downloadUrl": "https://ghostchat.sapienx.app/extensions/ghost-chat-0.5.9-chrome.zip",
-  "notesUrl": "https://github.com/SapienXai/GhostChat/releases"
+  "version": "0.12.2",
+  "downloadUrl": "https://github.com/SapienXai/GhostChat/releases/download/v0.12.2/ghost-chat-0.12.2-chrome.zip",
+  "downloads": {
+    "chrome": "https://github.com/SapienXai/GhostChat/releases/download/v0.12.2/ghost-chat-0.12.2-chrome.zip",
+    "edge": "https://github.com/SapienXai/GhostChat/releases/download/v0.12.2/ghost-chat-0.12.2-edge.zip",
+    "firefox": "https://github.com/SapienXai/GhostChat/releases/download/v0.12.2/ghost-chat-0.12.2-firefox.zip"
+  },
+  "notesUrl": "https://github.com/SapienXai/GhostChat/releases/tag/v0.12.2"
 }
